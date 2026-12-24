@@ -1,100 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sam Amabile Whitney | Linguistics, NLP, Translation</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Fira+Code&display=swap" rel="stylesheet">
-</head>
-<body>
-    <header>
-        <nav>
-            <div class="logo">[Sam A Whitney .. ] </div>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-                <li><a href="resume_7.pdf" class="btn" target="_blank">Resume</a></li>
-            </ul>
-        </nav>
-    </header>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
 
-    <main>
-        <section id="about" class="hero">
-            <pre id="ascii-canvas"></pre>
+    </head>
 
-            <h1><strong>Sam A. Whitney</strong></h1> 
-            <p>I am a linguistics student exploring how computers generate and interpret language, with a focus on building tools for low resource languages.</p> 
-            <div class="links">
-                <a href="https://github.com/samAmabile" target="_blank">GitHub</a>
-                <a href="https://www.linkedin.com/in/sam-amabile-interpreter/" target="_blank">LinkedIn</a>
-                <a href="https://boulder.joinhandshake.com/profiles/8f4cre" target="_blank">Handshake</a>
-            </div>
-        </section>
-        <section id="projects">
-            <h2>Recent Projects</h2>
-            <div class="project-grid">
-                <article class="project-card">
-                    <h3>Web Corpus Creator</h3>
-                    <p>A command line tool built in C++ that compiles text from Wikipedia, StackExchange and Project Gutenberg into corpora for use in Machine Learning or for basic linguistic analysis.</p>
-                    <span class="tag">C++</span><span class="tag">NLP</span><span class="tag">Corpus Linguistics</span>
-                    <a href="https://github.com/samAmabile/CorpusCreator" target="_blank">[CorpusCreator]</a>
-                </article>
-                <article class="project-card">
-                    <h3>Lexi: LLM/Human Language and Code Analysis Tool</h3>
-                    <p>LLM/Human language corpora and code datasets with multidimensional data analysis. A tool to build and analyze topic matched corpora of LLM and Human prose and code for training classification models</p>
-                    <span class="tag">Python</span><span class="tag">NLP</span><span class="tag">Corpus Linguistics</span>
-                    <a href="https://github.com/samAmabile/Lexi" target="_blank">[Lexi]</a>
-                </article>
-                <article class="project-card">
-                    <h3>ProtoZip String Compression</h3>
-                    <p>A command-line string compression using Huffman Code algorithm. Compresses and extracts files from terminal.</p>
-                    <span class="tag">C++</span><span class="tag">String Compression</span>
-                    <a href="https://github.com/samAmabile/HuffmanCode" target="_blank">[ProtoZip/HuffmanCode]</a>
-                </article>
-                <article class="project-card">
-                    <h3>bpEncode Byte-Pair Encoding implementation</h3>
-                    <p>C++ implementation of BPE. Packaged for use in python with pyproject.toml and CMake.</p>
-                    <span class="tag">C++</span><span class="tag">Python</span><span class="tag">CMake</span>
-                    <a href="https://tokenz.streamlit.app/" target="_blank">[BPE Web-App]</a>
-                    <a href="https://github.com/samAmabile/bpEncode" target="_blank">[bpEncode Github]</a>
-                </article>
-            </div>
-        </section>
-        <section id="contact">
-            <h2>Contact</h2>
-            <div class="contact-container">
-                <p>Currently looking for internship/mentorship in NLP/Machine Learning and programming</p>
+    <body>
+        <header> 
+            <hgroup>
+                <h1>Sam Whitney </h1>
+                <p><em>Computational Linguistics</em></p>
+            </hgroup>
+        </header>
 
-                <div class="contact-grid">
-                    <a href="mailto:samuel.whitney@colorado.edu" class="contact-card">
-                        <span class="contact-label">Email</span>
-                        <span class="contact-value">samuel.whitney@colorado.edu</span>
-                    </a>
-
-                    <a href="tel:+17209355885" class="contact-card">
-                        <span class="contact-label">Phone</span>
-                        <span class="contact-value">720.935.5885</span>
-                    </a>
-                </div>
-            </div>
+        <section>
+            <h1>Machine Language</h1>
+            <nav>
+                <a href="https://tokenz.streamlit.app/">Demo</a> |
+                <a href="resume_7.pdf">My Resume</a> |
+            </nav>
+            <hr>
         </section>
 
+        <main>
+            <section id="BytePair">
+                <h2>Byte-Pair Word Compression</h2>
+                <p><em>"Neuralese" is just Byte-Pair Encoding</em></p>
+                See how machines speak in scary code 
+
+                <p id="status">Training tokenizer...</p>
+
+                <textarea id="inputText" placeholder="Enter text to tokenize..." disabled></textarea>
+            </section>
+            <section>
+                <h3>Initial UTF-8 Encoding</h3>
+                <pre id="initialEncoding"></pre>
+            </section>
+            <section>
+                <h3>Merged Token Encoding</h3>
+                <pre id="mergedEncoding"></pre>
+            </section>
+            <section>
+                <h3>Decoded Text</h3>
+                <div id="decodedText"></div>
+            </section>
 
 
-    </main>
-    <footer>
-        <p>&copy; 2026 Sam Amabile Whitney</p>
-    </footer>
 
-    <script src="script.js"></script>
 
-</body>
+            <section id="Semantics">
+                <h2>Semantics in Vector Space</h2>
+                <p>A beautiful world of proximities and directions</p>
+                <p>The humble word-cloud plots word relationships in 3 dimensions: horizontal, vertical, and SIZE. This is a primary component decomposition of the vector space embeddings of the Bible, vs those of Cormac McCarthy's Blood Meridian.</p>
+            <div id="semantic-plot" style="height:600px; width:100%;"></div>
+            </section>
+This model is trained on a large corpus of Wikipedia articles, not these books, but you can see what the model thinks are words that belong in the same neighborhood. "Son" and "god" are next to "answered". 
+
+
+            <section id="Convolution">
+                <h2>Convolution for Text Classification</h2>
+
+                In the age of Transformers convolution is still a valuable tool. While primarily for images, we can apply a 1 dimensional kernel to text data and let the network find patterns that reveal sentiment, or authorship. The curse of dimensionality is a blessing for those of us without blackwell GPU's, and by manipulating and experimenting with stacked and chained kernels this shallow network was able to achieve about 90% accuracy on RAID, and %80 on IMDB. How the model performs on data can be revealing on its own. The CNN has an easier time finding structural patterns of LLM writing than the subtleties of human sentiment, a task which even a bag-of-words classifier can succeed at. 
+
+            </section>
+        </main>
+
+        <footer>
+            <hr>
+            <p><small>&copy; 2026 Sam Amabile Whitney</small></p>
+        </footer>
+
+        <script type="module" src="js/bpe.js"></script>
+        <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
+        <script src="js/plotly.js"></script>
+
+    </body>
 </html>
-
-
-
 
 
 
