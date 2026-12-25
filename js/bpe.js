@@ -66,7 +66,11 @@ input.addEventListener('input', () => {
     const tokenMap = renderMergedEncoding(text, tokenIds); 
     let merged = ''; 
     for (const item of tokenMap) { 
-        merged += `${item.tokenId} : ${item.bytes} : ${item.letters}\n`; 
+        if (item.tokenId == 32) {
+            merged += "-SPACE-"; 
+        } else {
+            merged += `${item.tokenId} merged from bytes ${item.bytes}, encodes:  ${item.letters}\n`; 
+        }
     }
     document.getElementById('mergedEncoding').textContent = merged; 
 
