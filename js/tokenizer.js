@@ -3,7 +3,7 @@ import PriorityQueue from './priorityqueue.js';
 class Tokenizer {
     constructor() {
         this.vocab = new Map(); 
-        this.initVocab()
+        this.initVocab();
         this.LIMIT = 2500; 
         this.encoder = new TextEncoder(); 
         this.decoder = new TextDecoder(); 
@@ -98,7 +98,8 @@ class Tokenizer {
     }
 
     train(corpus) {
-        const sequences = [this.preProcess(corpus)]; 
+        const words = corpus.split(/\s+/); 
+        const sequences = words.map(word => this.preProcess(word));  
         while (this.vocab.size < this.LIMIT){
 
             const pairCounts = this.countPairs(sequences); 
@@ -113,7 +114,7 @@ class Tokenizer {
         let bytes = Array.from(this.encoder.encode(text)); 
 
 
-        for (let i = 0; i < this.mergeHistory.length, i++) { 
+        for (let i = 0; i < this.mergeHistory.length; i++) { 
             const newToken = 256+i; 
             const id1 = this.mergeHistory[i][0]; 
             const id2 = this.mergeHistory[i][1]; 
