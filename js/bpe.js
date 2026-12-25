@@ -66,7 +66,7 @@ input.addEventListener('input', () => {
     const tokenMap = renderMergedEncoding(text, tokenIds); 
     let merged = ''; 
     for (const item of tokenMap) { 
-        merged += `${item.tokenId} : ${item.bytes} : ${item.letters}`; 
+        merged += `${item.tokenId} : ${item.bytes} : ${item.letters}\n`; 
     }
     document.getElementById('mergedEncoding').textContent = merged; 
 
