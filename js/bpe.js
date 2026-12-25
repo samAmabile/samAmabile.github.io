@@ -57,7 +57,7 @@ input.addEventListener('input', () => {
     const byteCharMap = renderInitialEncoding(text);
     let initial = ''; 
     for (const item of byteCharMap) {
-        initial += `${item.character} : ${item.bytes}`; 
+        initial += `${item.character} : ${item.bytes}\n`; 
     }
 
     document.getElementById('initialEncoding').textContent = initial; 
@@ -67,7 +67,7 @@ input.addEventListener('input', () => {
     let merged = ''; 
     for (const item of tokenMap) { 
         if (item.tokenId == 32) {
-            merged += "-SPACE-"; 
+            merged += "-SPACE-\n"; 
         } else {
             merged += `${item.tokenId} merged from bytes ${item.bytes}, encodes:  ${item.letters}\n`; 
         }
