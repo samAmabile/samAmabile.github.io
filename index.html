@@ -63,6 +63,39 @@ This model is trained on a large corpus of Wikipedia articles, not these books, 
 
                 In the age of Transformers convolution is still a valuable tool. While primarily for images, we can apply a 1 dimensional kernel to text data and let the network find patterns that reveal sentiment, or authorship. The curse of dimensionality is a blessing for those of us without blackwell GPU's, and by manipulating and experimenting with stacked and chained kernels this shallow network was able to achieve about 90% accuracy on RAID, and %80 on IMDB. How the model performs on data can be revealing on its own. The CNN has an easier time finding structural patterns of LLM writing than the subtleties of human sentiment, a task which even a bag-of-words classifier can succeed at. 
 
+                <p>This architecture runs two parallel kernels, each over half of the neurons, then concatenates the resulting learned weight matrices before feeding forward.</p>
+                <pre class="mermaid">
+flowchart TD
+    %% Subgraphs
+    subgraph PreProcessing [Pre-Processing]
+        direction LR
+        A((Input Text)) --> B{BPE Tokenizer} --> C[Embedding Layer]
+    end
+
+    subgraph Layers [Network Layers]
+        direction LR
+        In[Conv1D input] --> K1["Conv1D (Kernel 1)<br/>dim: hidden/2"]
+        In --> K2["Conv1D (Kernel 2)<br/>dim: hidden/2"]
+
+        K1 --> Concat["Concatenate<br/>dim: hidden"]
+        K2 --> Concat
+
+        Concat --> E[ReLU] --> F[Pooling] --> G[Dense] --> H[ReLU] --> I[Dense] --> J[Sigmoid]
+    end
+
+    subgraph Output [Prediction Head]
+        direction LR
+        K{Classification} --> L[Class 0]
+        K --> M[Class 1]
+    end
+
+    PreProcessing --> Layers --> Output
+
+    style PreProcessing fill: #fafafa,stroke:#333,stroke-width:1px
+    style Layers fill:#fafafa,stroke:#333,stroke-width:1px
+    style Output fill:#fafafa,stroke:#333,stroke-width:1px
+                </pre>
+
             </section>
         </main>
 
@@ -74,6 +107,10 @@ This model is trained on a large corpus of Wikipedia articles, not these books, 
         <script type="module" src="js/bpe.js"></script>
         <script src="https://cdn.plot.ly/plotly-4.1.1.min.js"></script>
         <script src="js/plotly.js"></script>
+        <script type="module">
+            import mermaid from "https://jsdelivr.net";
+            mermaid.initialize({ startOnLoad: true });
+        </script>
 
     </body>
 </html>
