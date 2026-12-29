@@ -68,6 +68,12 @@ input.addEventListener('input', () => {
     for (const item of tokenMap) { 
         if (item.tokenId == 32) {
             merged += "-SPACE-\n"; 
+        } else if (item.tokenId == 10) {
+            merged += "-NEWLINE-\n"; 
+        } else if (item.tokenId == 9) {
+            merged += "-TAB-\n"; 
+        } else if (item.tokenId == 13) {
+            merged += "-RETURN-\n"; 
         } else {
             merged += `${item.tokenId} merged from bytes ${item.bytes}, encodes:  ${item.letters}\n`; 
         }
